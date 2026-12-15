@@ -507,3 +507,77 @@ async function submitMessage() {
       body: JSON.stringify({
         action: "message",
         sender: APP_CONFIG.defaultName,
+        text
+      })
+    });
+  } catch (e) {}
+}
+
+function renderMessages() {
+  const box = document.getElementById("messagesList");
+  box.innerHTML = "";
+  if (!messagesList.length) {
+    box.innerHTML = `<div style="text-align:center; color:var(--text-secondary); padding:20px 14px; font-size:12.5px;">Abhi koi message nahi hai.</div>`;
+    return;
+  }
+
+  messagesList.forEach((m) => {
+    const el = document.createElement("div");
+    el.className = "msg-item";
+    const timeStr = new Date(m.time || Date.now()).toLocaleString("en-IN", {
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+    const safeText = String(m.text).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    el.innerHTML = `<div class="msg-body">${safeText}</div><div class="msg-meta">${timeStr}</div>`;
+    box.appendChild(el);
+  });
+}
+
+/* Crazy Heart Catch Mini Game */
+function moveTargetRandomly() {
+  const arena = document.getElementById("gameArena");
+  const target = document.getElementById("gameTarget");
+  const maxX = Math.max(10, arena.clientWidth - 56);
+  const maxY = Math.max(10, arena.clientHeight - 56);
+  target.style.left = `${Math.floor(Math.random() * maxX)}px`;
+  target.style.top = `${Math.floor(Math.random() * maxY)}px`;
+}
+
+function startGame() {
+  stopGame();
+  gameScore = 0;
+  gameLeft = 20;
+  gameRunning = true;
+  document.getElementById("gameScore").textContent = "Score: 0";
+  document.getElementById("gameTime").textContent = "Time: 20s";
+  const target = document.getElementById("gameTarget");
+  target.style.display = "flex";
+  moveTargetRandomly();
+
+  gameLoopTimer = setInterval(() => {
+    gameLeft--;
+    document.getElementById("gameTime").textContent = `Time: ${gameLeft}s`;
+    moveTargetRandomly();
+    if (gameLeft <= 0) {
+      stopGame();
+      document.getElementById("gameTime").textContent = `Game Over! Final Score: ${gameScore}`;
+    }
+  }, 900);
+}
+
+function stopGame() {
+  gameRunning = false;
+  clearInterval(gameLoopTimer);
+}
+
+function hitGameTarget() {
+  if (!gameRunning) return;
+  gameScore++;
+  document.getElementById("gameScore").textContent = `Score: ${gameScore}`;
+  moveTargetRandomly();
+}
+
+applyAvatars();
