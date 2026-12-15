@@ -4,53 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Gulafsana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
-  <!-- Clean Original-Feel Home Card -->
+  <!-- Clean Home Screen with Stylish Name + (+) Upload + Game + Lock -->
   <div class="home-card">
-    <div class="home-top">
-      <div class="brand-group">
-        <img id="homeAvatarImg" class="home-avatar" src="" alt="Profile">
-        <div>
-          <h1 id="homeProfileTitle" class="home-title">Gulafsana</h1>
-          <div class="home-sub">Private Space • Feed, Profile & Chat</div>
-        </div>
+    <div class="home-header">
+      <img id="homeAvatar" class="home-avatar" src="" alt="">
+      <div>
+        <div class="special-name">Gulafsana</div>
+        <div class="home-tagline">Private Space</div>
       </div>
-      <button type="button" class="pill-btn" onclick="openGalleryPasswordModal()">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-        <span>Open App</span>
+    </div>
+
+    <div class="icon-dock-3">
+      <!-- + Icon: Photos, Videos, Audios -->
+      <button type="button" class="dock-btn" onclick="openUploadSheet()">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        <span class="dock-label">Add</span>
+      </button>
+
+      <!-- Game Icon -->
+      <button type="button" class="dock-btn" onclick="openUnlockModal('game')">
+        <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg>
+        <span class="dock-label">Game</span>
+      </button>
+
+      <!-- Lock Icon (gulafsana password) -->
+      <button type="button" class="dock-btn" onclick="openUnlockModal('feed')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span class="dock-label">Lock</span>
       </button>
     </div>
 
-    <div class="quick-actions-3">
-      <label for="photoInput" class="q-tile" id="photoTile">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-        <span class="q-tile-label">Photos</span>
-        <span class="q-tile-sub" id="photoTileSub">Photos</span>
-      </label>
-      <input type="file" id="photoInput" accept="image/*" multiple>
-
-      <label for="videoInput" class="q-tile" id="videoTile">
-        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
-        <span class="q-tile-label">Videos</span>
-        <span class="q-tile-sub" id="videoTileSub">Videos</span>
-      </label>
-      <input type="file" id="videoInput" accept="video/*" multiple>
-
-      <label for="audioInput" class="q-tile" id="audioTile">
-        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-        <span class="q-tile-label">Audios</span>
-        <span class="q-tile-sub" id="audioTileSub">Audios</span>
-      </label>
-      <input type="file" id="audioInput" accept="audio/*" multiple>
-    </div>
-
-    <button type="button" class="btn primary" id="uploadTriggerBtn" onclick="openUploadPasswordModal()" disabled>Upload Selected</button>
+    <input type="file" id="photoInput" accept="image/*" multiple>
+    <input type="file" id="videoInput" accept="video/*" multiple>
+    <input type="file" id="audioInput" accept="audio/*" multiple>
 
     <div class="status-box" id="statusBox">
-      <div class="status" id="statusText">Select Photos, Videos, or Audios to upload</div>
+      <div class="status" id="statusText">Ready</div>
       <div class="timer-line" id="timerLine"></div>
       <div class="progress-track" id="progressTrack">
         <div class="progress-fill" id="progressFill"></div>
@@ -58,146 +54,149 @@
     </div>
   </div>
 
+  <!-- (+) Upload Menu Modal -->
+  <div class="modal-backdrop" id="uploadSheetModal">
+    <div class="modal-box">
+      <div style="font-size:15px; font-weight:700;">Upload Media</div>
+      <div style="font-size:12px; color:var(--text-secondary); margin-top:3px;">Kya upload karna hai chunein</div>
+
+      <button type="button" class="picker-option" id="pickPhotoBtn" onclick="triggerFileInput('photoInput')">
+        <span>Photos</span>
+        <span id="pickPhotoSub" style="font-size:11px; color:var(--text-secondary);">Multiple</span>
+      </button>
+
+      <button type="button" class="picker-option" id="pickVideoBtn" onclick="triggerFileInput('videoInput')">
+        <span>Videos</span>
+        <span id="pickVideoSub" style="font-size:11px; color:var(--text-secondary);">Multiple</span>
+      </button>
+
+      <button type="button" class="picker-option" id="pickAudioBtn" onclick="triggerFileInput('audioInput')">
+        <span>Audios</span>
+        <span id="pickAudioSub" style="font-size:11px; color:var(--text-secondary);">Multiple</span>
+      </button>
+
+      <button type="button" class="btn" style="margin-top:14px;" onclick="closeModal('uploadSheetModal')">Close</button>
+    </div>
+  </div>
+
   <!-- Upload Password Modal (zeeshan) -->
   <div class="modal-backdrop" id="uploadPassModal">
     <div class="modal-box">
       <div style="font-size:15px; font-weight:700;">Upload Password</div>
-      <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Upload shuru karne ke liye password dalein</div>
-      <input type="password" class="pass-input" id="uploadPassInput" placeholder="Enter password..." onkeydown="if(event.key==='Enter') confirmUploadWithPassword()">
+      <input type="password" class="pass-input" id="uploadPassInput" placeholder="Enter password..." onkeydown="if(event.key==='Enter') verifyUploadPass()">
       <div class="row-2">
         <button type="button" class="btn" onclick="closeModal('uploadPassModal')">Cancel</button>
-        <button type="button" class="btn primary" style="margin-top:0;" onclick="confirmUploadWithPassword()">Verify & Upload</button>
+        <button type="button" class="btn primary" onclick="verifyUploadPass()">Upload</button>
       </div>
     </div>
   </div>
 
-  <!-- App / Feed / Profile Password Modal (gulafsana) -->
-  <div class="modal-backdrop" id="galleryPassModal">
+  <!-- Unlock Password Modal (gulafsana) -->
+  <div class="modal-backdrop" id="unlockPassModal">
     <div class="modal-box">
-      <div style="font-size:15px; font-weight:700;">Private Access</div>
-      <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Feed, Profile aur Messages kholne ke liye password dalein</div>
-      <input type="password" class="pass-input" id="galleryPassInput" placeholder="Enter password..." onkeydown="if(event.key==='Enter') confirmGalleryPassword()">
-      <div id="galleryPassError" style="font-size:12px; color:#f87171; margin-bottom:8px; display:none;">Galat password!</div>
+      <div style="font-size:15px; font-weight:700;">Unlock Space</div>
+      <div style="font-size:12px; color:var(--text-secondary); margin-top:3px;">Password dalein</div>
+      <input type="password" class="pass-input" id="unlockPassInput" placeholder="Enter password..." onkeydown="if(event.key==='Enter') verifyUnlockPass()">
+      <div id="unlockPassError" style="font-size:12px; color:#f87171; margin-bottom:8px; display:none;">Galat password!</div>
       <div class="row-2">
-        <button type="button" class="btn" onclick="closeModal('galleryPassModal')">Cancel</button>
-        <button type="button" class="btn primary" style="margin-top:0;" onclick="confirmGalleryPassword()">Unlock</button>
+        <button type="button" class="btn" onclick="closeModal('unlockPassModal')">Cancel</button>
+        <button type="button" class="btn primary" onclick="verifyUnlockPass()">Unlock</button>
       </div>
     </div>
   </div>
 
-  <!-- Fullscreen App Shell -->
-  <div class="insta-shell" id="instaShell">
-    <div class="insta-topbar">
+  <!-- Unlocked App Shell -->
+  <div class="app-shell" id="appShell">
+    <div class="app-topbar">
       <div style="display:flex; align-items:center; gap:10px;">
-        <img id="topbarAvatarImg" class="mini-avatar" src="" alt="">
-        <div style="font-size:16px; font-weight:700;">Gulafsana</div>
+        <img id="topAvatar" class="mini-avatar" src="" alt="">
+        <span class="special-name special-name-sm">Gulafsana</span>
       </div>
       <div style="display:flex; gap:8px;">
-        <button type="button" class="pill-btn" onclick="loadFeedAndMessages()">Refresh</button>
-        <button type="button" class="pill-btn" onclick="closeInstaShell()">Close</button>
+        <button type="button" class="mini-btn" onclick="loadData()">Refresh</button>
+        <button type="button" class="mini-btn" onclick="lockAndCloseApp()">Lock</button>
       </div>
     </div>
 
-    <div class="insta-scroll-area">
-      <!-- 1. Feed Tab (1-by-1 Instagram Scroll) -->
-      <div id="feedSection" class="feed-container">
+    <div class="app-scroll">
+      <!-- 1. Feed Tab -->
+      <div id="sec_feed" class="feed-col">
         <div class="filter-bar">
-          <button type="button" class="chip active" onclick="setFeedFilter('all', this)">All</button>
-          <button type="button" class="chip" onclick="setFeedFilter('image', this)">Photos</button>
-          <button type="button" class="chip" onclick="setFeedFilter('video', this)">Videos</button>
-          <button type="button" class="chip" onclick="setFeedFilter('audio', this)">Audios</button>
+          <button type="button" class="chip active" onclick="setFilter('all', this)">All</button>
+          <button type="button" class="chip" onclick="setFilter('image', this)">Photos</button>
+          <button type="button" class="chip" onclick="setFilter('video', this)">Videos</button>
+          <button type="button" class="chip" onclick="setFilter('audio', this)">Audios</button>
         </div>
-        <div id="instaFeedList" class="feed-container"></div>
+        <div id="feedList" class="feed-col"></div>
       </div>
 
-      <!-- 2. Profile Tab (Profile Photo + Name + Bio + 3-Photo Grid) -->
-      <div id="profileSection" class="feed-container" style="display:none;">
-        <div class="profile-card">
-          <div class="profile-top">
-            <div class="profile-avatar-wrap">
-              <img id="profileAvatarImg" class="profile-avatar" src="" alt="Profile">
-              <label for="avatarFileInput" class="avatar-edit-badge" title="Change Profile Photo">+</label>
-              <input type="file" id="avatarFileInput" accept="image/*">
+      <!-- 2. Profile Tab (Profile Photo Upload + 3 Photos Per Row) -->
+      <div id="sec_profile" class="feed-col" style="display:none;">
+        <div class="profile-box">
+          <div class="profile-row">
+            <div class="avatar-wrap">
+              <img id="profileAvatar" class="profile-pic" src="" alt="">
+              <label for="avatarPicker" class="avatar-plus">+</label>
+              <input type="file" id="avatarPicker" accept="image/*">
             </div>
             <div>
-              <div id="profileNameDisplay" style="font-size:18px; font-weight:700;">Gulafsana</div>
-              <div id="profileBioDisplay" style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">Private memories, moments & notes</div>
-              <div class="profile-stats">
-                <div class="stat-item"><strong id="totalPostsStat">0</strong>Posts</div>
-                <div class="stat-item"><strong id="totalLikedStat">0</strong>Liked</div>
+              <div class="special-name">Gulafsana</div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">My favorite person & sweet memories</div>
+              <div class="stats-row">
+                <div class="stat"><strong id="postsCount">0</strong>Posts</div>
+                <div class="stat"><strong id="likedCount">0</strong>Liked</div>
               </div>
             </div>
           </div>
-
-          <label for="avatarFileInput" class="btn" style="margin-top:14px;">Change Profile Photo</label>
+          <label for="avatarPicker" class="btn" style="margin-top:14px;">Set Profile Photo</label>
         </div>
 
-        <div style="padding:0 16px; font-size:13.5px; font-weight:700; color:var(--text-secondary);">Liked Grid (3 Per Row)</div>
-        <div id="profileThreeColGrid" class="three-col-grid"></div>
+        <div id="profileGrid3" class="grid-3"></div>
       </div>
 
-      <!-- 3. Messages Tab (Write & Read Messages) -->
-      <div id="messagesSection" class="feed-container" style="display:none;">
-        <div class="msg-card">
-          <div style="font-size:15px; font-weight:700;">Write a Message</div>
-          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Yahan likha message aapke Drive folder aur list mein save ho jayega</div>
-          <textarea id="userMessageInput" class="msg-textarea" placeholder="Apna message yahan likhein..."></textarea>
-          <button type="button" class="btn primary" style="margin-top:4px;" onclick="sendUserMessage()">Send Message</button>
-          <div id="msgSendStatus" style="font-size:12px; color:var(--accent); text-align:center; margin-top:8px;"></div>
+      <!-- 3. Messages Tab -->
+      <div id="sec_messages" class="feed-col" style="display:none;">
+        <div class="msg-box">
+          <div style="font-size:15px; font-weight:700;">Leave a Message</div>
+          <textarea id="msgInput" class="msg-textarea" placeholder="Yahan likhein..."></textarea>
+          <button type="button" class="btn primary" onclick="submitMessage()">Send</button>
+          <div id="msgStatus" style="font-size:12px; color:var(--accent); text-align:center; margin-top:8px;"></div>
         </div>
-
-        <div style="padding:0 16px; font-size:13.5px; font-weight:700; color:var(--text-secondary);">Saved Messages</div>
-        <div id="messagesHistoryList" class="feed-container"></div>
+        <div id="messagesList" class="feed-col"></div>
       </div>
 
-      <!-- 4. Dedicated Settings Tab (Theme & Profile Customization) -->
-      <div id="settingsSection" class="feed-container" style="display:none;">
-        <div class="profile-card">
-          <div style="font-size:16px; font-weight:700; margin-bottom:4px;">Settings & Theme Customizer</div>
-          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">Name, bio aur theme ko apni pasand ke mutabik badlein</div>
-
-          <label style="font-size:12px; color:var(--text-secondary);">Profile Name</label>
-          <input type="text" class="text-input" id="customNameInput" placeholder="Profile Name">
-
-          <label style="font-size:12px; color:var(--text-secondary);">Profile Bio</label>
-          <input type="text" class="text-input" id="customBioInput" placeholder="Profile Bio">
-
-          <div style="font-size:12px; color:var(--text-secondary); margin-top:6px;">Theme Accent Color</div>
-          <div class="swatch-row">
-            <div class="swatch" data-color="#f43f5e" style="background:#f43f5e;" onclick="setAccentColor('#f43f5e')"></div>
-            <div class="swatch" data-color="#ec4899" style="background:#ec4899;" onclick="setAccentColor('#ec4899')"></div>
-            <div class="swatch" data-color="#a855f7" style="background:#a855f7;" onclick="setAccentColor('#a855f7')"></div>
-            <div class="swatch" data-color="#38bdf8" style="background:#38bdf8;" onclick="setAccentColor('#38bdf8')"></div>
-            <div class="swatch" data-color="#f59e0b" style="background:#f59e0b;" onclick="setAccentColor('#f59e0b')"></div>
-            <div class="swatch" data-color="#10b981" style="background:#10b981;" onclick="setAccentColor('#10b981')"></div>
+      <!-- 4. Crazy Mini Game Tab -->
+      <div id="sec_game" class="feed-col" style="display:none;">
+        <div class="game-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span id="gameScore" style="font-size:14px; font-weight:700;">Score: 0</span>
+            <span id="gameTime" style="font-size:13px; color:var(--accent); font-weight:700;">Time: 20s</span>
           </div>
-
-          <div style="font-size:12px; color:var(--text-secondary); margin-top:14px;">Glass Blur Intensity</div>
-          <input type="range" id="customBlurSlider" min="8" max="40" value="24" style="width:100%; margin:8px 0 14px 0;">
-
-          <button type="button" class="btn primary" onclick="saveSettingsCustomization()">Save Settings</button>
-          <div id="settingsSavedMsg" style="font-size:12px; color:var(--accent); text-align:center; margin-top:8px;"></div>
+          <button type="button" class="btn primary" style="margin-top:10px;" onclick="startGame()">Start Crazy Tap</button>
+          <div class="game-arena" id="gameArena">
+            <div class="game-target" id="gameTarget" style="display:none;" onclick="hitGameTarget()">💖</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Navigation (Feed, Profile, Messages, Settings) -->
-    <div class="insta-bottombar">
-      <button type="button" class="nav-tab active" id="navFeedBtn" onclick="switchInstaTab('feed')">
+    <!-- Bottom Bar: Feed, Profile, Messages, Game -->
+    <div class="bottom-bar">
+      <button type="button" class="tab-btn active" id="nav_feed" onclick="switchTab('feed')">
         <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
         <span>Feed</span>
       </button>
-      <button type="button" class="nav-tab" id="navProfileBtn" onclick="switchInstaTab('profile')">
+      <button type="button" class="tab-btn" id="nav_profile" onclick="switchTab('profile')">
         <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         <span>Profile</span>
       </button>
-      <button type="button" class="nav-tab" id="navMsgBtn" onclick="switchInstaTab('messages')">
+      <button type="button" class="tab-btn" id="nav_messages" onclick="switchTab('messages')">
         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
         <span>Messages</span>
       </button>
-      <button type="button" class="nav-tab" id="navSettingsBtn" onclick="switchInstaTab('settings')">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        <span>Settings</span>
+      <button type="button" class="tab-btn" id="nav_game" onclick="switchTab('game')">
+        <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"></rect><circle cx="16.5" cy="12" r="1.5"></circle></svg>
+        <span>Game</span>
       </button>
     </div>
   </div>
