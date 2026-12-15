@@ -186,7 +186,6 @@ input[type="file"] {
   transition: width 0.25s ease;
 }
 
-/* Password Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -214,7 +213,6 @@ input[type="file"] {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
 }
 
-/* Full Screen Gallery Overlay */
 .fullscreen-gallery {
   position: fixed;
   inset: 0;
