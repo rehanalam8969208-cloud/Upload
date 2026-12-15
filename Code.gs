@@ -14,7 +14,7 @@ function doPost(e) {
     const file = folder.createFile(blob);
 
     return ContentService
-      .createTextOutput(JSON.stringify({ status: "ok", name: file.getName() }))
+      .createTextOutput(JSON.stringify({ status: "ok", id: file.getId(), name: file.getName() }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -27,26 +27,40 @@ function doGet(e) {
   try {
     const folder = DriveApp.getFolderById(FOLDER_ID);
     const files = folder.getFiles();
-    const photos = [];
+    const items = [];
 
     while (files.hasNext()) {
       const file = files.next();
       const mime = file.getMimeType() || "";
+      const id = file.getId();
+      let type = null;
+
       if (mime.startsWith("image/")) {
-        photos.push({
-          id: file.getId(),
+        type = "image";
+      } else if (mime.startsWith("video/")) {
+        type = "video";
+      } else if (mime.startsWith("audio/")) {
+        type = "audio";
+      }
+
+      if (type) {
+        items.push({
+          id: id,
+          type: type,
+          mime: mime,
           name: file.getName(),
           date: file.getDateCreated().getTime(),
-          thumbUrl: "https://drive.google.com/thumbnail?id=" + file.getId() + "&sz=w600",
-          viewUrl: "https://drive.google.com/file/d/" + file.getId() + "/view"
+          thumbUrl: "https://drive.google.com/thumbnail?id=" + id + "&sz=w1000",
+          previewUrl: "https://drive.google.com/file/d/" + id + "/preview",
+          viewUrl: "https://drive.google.com/file/d/" + id + "/view"
         });
       }
     }
 
-    photos.sort((a, b) => b.date - a.date);
+    items.sort((a, b) => b.date - a.date);
 
     return ContentService
-      .createTextOutput(JSON.stringify({ status: "ok", photos: photos }))
+      .createTextOutput(JSON.stringify({ status: "ok", items: items }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
