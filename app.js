@@ -282,23 +282,54 @@ function confirmGalleryPassword() {
   openInstaShell();
 }
 
+function detectMediaType(raw) {
+  if (raw.type === "image" || raw.type === "video" || raw.type === "audio") return raw.type;
+  const mime = (raw.mime || "").toLowerCase();
+  const name = (raw.name || "").toLowerCase();
+  if (mime.startsWith("video/") || /\.(mp4|mov|mkv|webm|avi|3gp)$/.test(name)) return "video";
+  if (mime.startsWith("audio/") || /\.(mp3|wav|m4a|aac|ogg|opus)$/.test(name)) return "audio";
+  return "image";
+}
+
+function normalizeDriveItem(raw) {
+  const type = detectMediaType(raw);
+  const id = raw.id;
+  return {
+    id: id,
+    type: type,
+    name: raw.name || "Untitled",
+    date: raw.date || Date.now(),
+    thumbUrl: raw.thumbUrl || `https://drive.google.com/thumbnail?id=${id}&sz=w1000`,
+    previewUrl: raw.previewUrl || `https://drive.google.com/file/d/${id}/preview`,
+    viewUrl: raw.viewUrl || `https://drive.google.com/file/d/${id}/view`
+  };
+}
+
 async function loadFeedItems() {
   const listEl = document.getElementById("instaFeedList");
   listEl.innerHTML = `<div style="text-align:center; color:var(--text-secondary); padding:32px 16px; font-size:13px;">Loading feed from Drive...</div>`;
 
   try {
-    const res = await fetch(APP_CONFIG.driveWebAppUrl);
+    const cacheBustUrl = `${APP_CONFIG.driveWebAppUrl}?t=${Date.now()}`;
+    const res = await fetch(cacheBustUrl);
     const data = await res.json();
+
     if (data.status !== "ok") {
-      listEl.innerHTML = `<div style="text-align:center; color:#f87171; padding:32px 16px; font-size:13px;">Feed load nahi ho payi.</div>`;
+      listEl.innerHTML = `<div style="text-align:center; color:#f87171; padding:32px 16px; font-size:13px;">Error: ${data.message || "Feed load nahi ho payi."}</div>`;
       return;
     }
-    allFeedItems = data.items || [];
+
+    // Purana 'data.photos' aur naya 'data.items' dono support karega
+    const rawList = Array.isArray(data.items) && data.items.length
+      ? data.items
+      : (Array.isArray(data.photos) ? data.photos : []);
+
+    allFeedItems = rawList.map(normalizeDriveItem);
     document.getElementById("totalPostsStat").textContent = allFeedItems.length;
     renderFeed();
     renderLikedInProfile();
   } catch (err) {
-    listEl.innerHTML = `<div style="text-align:center; color:#f87171; padding:32px 16px; font-size:13px;">Apps Script ko New Version ke saath re-deploy karein.</div>`;
+    listEl.innerHTML = `<div style="text-align:center; color:#f87171; padding:32px 16px; font-size:13px;">Network ya Script deployment error.</div>`;
   }
 }
 
