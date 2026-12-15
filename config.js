@@ -3,5 +3,5 @@ const APP_CONFIG = {
   uploadPass: "zeeshan",
   galleryPass: "gulafsana",
   defaultProfileName: "Gulafsana",
-  defaultProfileBio: "Our private memories & favorite moments"
+  defaultProfileBio: "Private memories, moments & notes"
 };
