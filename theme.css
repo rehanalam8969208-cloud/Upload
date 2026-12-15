@@ -244,35 +244,43 @@ input[type="file"] {
   gap: 10px;
   padding-bottom: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
 }
 
 .gallery-grid {
   margin-top: 14px;
-  flex: 1;
+  flex: 1 1 auto;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  align-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  grid-auto-flow: row;
+  gap: 12px;
+  padding-bottom: 24px;
 }
 
 @media (min-width: 640px) {
   .gallery-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .photo-item {
   position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 140px;
   border-radius: 16px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  aspect-ratio: 1 / 1;
   cursor: pointer;
 }
 
 .photo-item img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -281,6 +289,7 @@ input[type="file"] {
 
 .photo-caption {
   position: absolute;
+  z-index: 2;
   left: 0;
   right: 0;
   bottom: 0;
