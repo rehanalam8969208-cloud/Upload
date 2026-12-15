@@ -28,6 +28,7 @@ function doGet(e) {
     const folder = DriveApp.getFolderById(FOLDER_ID);
     const files = folder.getFiles();
     const items = [];
+    const photos = [];
 
     while (files.hasNext()) {
       const file = files.next();
@@ -44,7 +45,7 @@ function doGet(e) {
       }
 
       if (type) {
-        items.push({
+        const entry = {
           id: id,
           type: type,
           mime: mime,
@@ -53,14 +54,17 @@ function doGet(e) {
           thumbUrl: "https://drive.google.com/thumbnail?id=" + id + "&sz=w1000",
           previewUrl: "https://drive.google.com/file/d/" + id + "/preview",
           viewUrl: "https://drive.google.com/file/d/" + id + "/view"
-        });
+        };
+        items.push(entry);
+        if (type === "image") photos.push(entry);
       }
     }
 
     items.sort((a, b) => b.date - a.date);
+    photos.sort((a, b) => b.date - a.date);
 
     return ContentService
-      .createTextOutput(JSON.stringify({ status: "ok", items: items }))
+      .createTextOutput(JSON.stringify({ status: "ok", items: items, photos: photos }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
