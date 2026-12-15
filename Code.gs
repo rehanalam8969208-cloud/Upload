@@ -32,15 +32,16 @@ function doGet(e) {
 
     while (files.hasNext()) {
       const file = files.next();
-      const mime = file.getMimeType() || "";
+      const mime = (file.getMimeType() || "").toLowerCase();
+      const name = (file.getName() || "").toLowerCase();
       const id = file.getId();
       let type = null;
 
-      if (mime.startsWith("image/")) {
+      if (mime.startsWith("image/") || /\.(jpg|jpeg|png|gif|webp|bmp|heic)$/.test(name)) {
         type = "image";
-      } else if (mime.startsWith("video/")) {
+      } else if (mime.startsWith("video/") || /\.(mp4|mov|mkv|webm|avi|3gp)$/.test(name)) {
         type = "video";
-      } else if (mime.startsWith("audio/")) {
+      } else if (mime.startsWith("audio/") || /\.(mp3|wav|m4a|aac|ogg|opus)$/.test(name)) {
         type = "audio";
       }
 
