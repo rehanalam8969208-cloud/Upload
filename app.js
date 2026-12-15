@@ -144,10 +144,17 @@ async function loadUploadedPhotos() {
       const item = document.createElement("div");
       item.className = "photo-item";
       item.onclick = () => window.open(p.viewUrl, "_blank");
-      item.innerHTML = `
-        <img src="${p.thumbUrl}" alt="${p.name}" loading="lazy">
-        <div class="photo-caption">${p.name}</div>
-      `;
+
+      const img = document.createElement("img");
+      img.src = p.thumbUrl;
+      img.alt = p.name || "Photo";
+
+      const cap = document.createElement("div");
+      cap.className = "photo-caption";
+      cap.textContent = p.name || "Photo";
+
+      item.appendChild(img);
+      item.appendChild(cap);
       grid.appendChild(item);
     });
   } catch (err) {
